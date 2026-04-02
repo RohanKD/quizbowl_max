@@ -35,6 +35,22 @@ display_label = subcategory or category
 
 
 # ---------------------------------------------------------------------------
+# Load canon data
+# ---------------------------------------------------------------------------
+@st.cache_data(show_spinner="Loading canon data...")
+def load_canon(
+    cat: str, sub: str | None, diffs: tuple[int, ...]
+) -> tuple[list[dict], int] | None:
+    from qb_canon.cluster import load_or_build_canon
+
+    try:
+        entries, total = load_or_build_canon(cat, sub, list(diffs))
+        return [e.model_dump() for e in entries], total
+    except FileNotFoundError:
+        return None
+
+
+# ---------------------------------------------------------------------------
 # Fetch & Build
 # ---------------------------------------------------------------------------
 if st.sidebar.button("Fetch & Build", type="primary", use_container_width=True):
@@ -80,22 +96,6 @@ if st.sidebar.button("Fetch & Build", type="primary", use_container_width=True):
 
     load_canon.clear()
     st.rerun()
-
-
-# ---------------------------------------------------------------------------
-# Load canon data
-# ---------------------------------------------------------------------------
-@st.cache_data(show_spinner="Loading canon data...")
-def load_canon(
-    cat: str, sub: str | None, diffs: tuple[int, ...]
-) -> tuple[list[dict], int] | None:
-    from qb_canon.cluster import load_or_build_canon
-
-    try:
-        entries, total = load_or_build_canon(cat, sub, list(diffs))
-        return [e.model_dump() for e in entries], total
-    except FileNotFoundError:
-        return None
 
 
 data = load_canon(category, subcategory, tuple(sorted(difficulties)))
