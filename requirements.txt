@@ -1,0 +1,7 @@
+streamlit
+pydantic>=2.0
+rapidfuzz>=3.0
+sentence-transformers
+scikit-learn
+numpy
+requests

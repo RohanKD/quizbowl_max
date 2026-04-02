@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qb-canon"
+version = "0.1.0"
+description = "Quizbowl canon study tool"
+requires-python = ">=3.10"
+dependencies = [
+    "qbreader>=1.0.0",
+    "pydantic>=2.0",
+    "click>=8.0",
+    "rapidfuzz>=3.0",
+    "sentence-transformers",
+    "scikit-learn",
+    "numpy",
+    "rich",
+    "ijson>=3.2",
+    "streamlit",
+]
+
+[project.scripts]
+qb-canon = "qb_canon.cli:cli"
+
+[tool.setuptools.packages.find]
+include = ["qb_canon*"]

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+data/raw/
+data/canon/
+*.pkl
+.DS_Store
