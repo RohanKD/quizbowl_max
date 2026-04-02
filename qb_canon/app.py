@@ -1,5 +1,11 @@
 """Streamlit web GUI for the Quizbowl Canon Study Tool."""
 
+import sys
+from pathlib import Path
+
+# Ensure project root is on sys.path (needed for Streamlit Cloud)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import random
 
 import streamlit as st
