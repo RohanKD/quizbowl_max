@@ -67,18 +67,21 @@ def split_clues(tossup: dict) -> list[Clue]:
 
 def extract_required_answer(answerline: str) -> str:
     """Extract the bolded/underlined required portion from an answerline."""
+    # Strip accept/prompt blocks first so we only extract the main answer
+    main_answer = _ACCEPT_BLOCK.sub("", answerline).strip()
+
     # First try to get bold+underlined text
-    bold_parts = re.findall(r"<b><u>(.*?)</u></b>", answerline)
+    bold_parts = re.findall(r"<b><u>(.*?)</u></b>", main_answer)
     if bold_parts:
         return " ".join(bold_parts)
 
     # Try underlined only
-    underline_parts = re.findall(r"<u>(.*?)</u>", answerline)
+    underline_parts = re.findall(r"<u>(.*?)</u>", main_answer)
     if underline_parts:
         return " ".join(underline_parts)
 
     # Try bold only
-    bold_only = re.findall(r"<b>(.*?)</b>", answerline)
+    bold_only = re.findall(r"<b>(.*?)</b>", main_answer)
     if bold_only:
         return " ".join(bold_only)
 
